@@ -513,6 +513,11 @@ flash_boot() {
   elif [ "$(wc -c < boot-new.img)" -gt "$(wc -c < boot.img)" ]; then
     abort "New image larger than target partition. Aborting...";
   fi;
+  # corrige o hash descriptor do footer AVB que o magiskboot deixa desatualizado
+  if [ -f "$AKHOME/tools/avbfix" ]; then
+    ui_print " " "Corrigindo AVB do boot...";
+    "$AKHOME/tools/avbfix" "$AKHOME/boot-new.img" || abort "Failed to fix boot AVB. Aborting...";
+  fi;
   blockdev --setrw $BLOCK 2>/dev/null;
   if [ -f "$BIN/flash_erase" -a -f "$BIN/nandwrite" ]; then
     flash_erase $BLOCK 0 0;

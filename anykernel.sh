@@ -32,11 +32,7 @@ PATCH_VBMETA_FLAG=auto;
 . tools/ak3-core.sh;
 
 # boot install
-split_boot;
+dump_boot;
 
 write_boot;
-
-# corrige o hash descriptor do footer AVB que o magiskboot deixa desatualizado
-ui_print " " "Corrigindo AVB do boot...";
-$AKHOME/tools/avbfix "$BLOCK" || abort "Falha ao corrigir o AVB do boot. Abortando...";
 ## end boot install
